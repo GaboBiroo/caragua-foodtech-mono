@@ -14,20 +14,29 @@ export interface GlassCardProps extends ViewProps {
    */
   children: ReactNode;
   /**
-   * Intensidade do desfoque (blur). Valores entre 1 e 100.
-   * O padrão de 50 fornece o equilíbrio ideal entre translucidez e legibilidade.
+   * Intensidade do desfoque (blur). Aceita valor numérico (1-100) ou presets semânticos.
    */
-  intensity?: number;
+  intensity?: number | 'light' | 'medium' | 'heavy';
   /**
    * Tonalidade óptica da refração. Adapta-se ao tema global do sistema
    * ou força uma matiz específica.
    */
-  tint?: 'light' | 'dark' | 'default' | 'transparent';
+  tint?: 'light' | 'dark' | 'default';
+  /**
+   * Desativa animações de entrada quando utilizado em listas densas.
+   */
+  noAnimation?: boolean;
   /**
    * Classes utilitárias opcionais passadas via NativeWind.
    */
   className?: string;
 }
+
+const INTENSITY_MAP: Record<'light' | 'medium' | 'heavy', number> = {
+  light: 30,
+  medium: 55,
+  heavy: 80,
+};
 
 /**
  * Componente GlassCard
@@ -45,13 +54,15 @@ export const GlassCard: React.FC<GlassCardProps> = ({
   className = '',
   ...props
 }) => {
+  const numericIntensity =
+    typeof intensity === 'number' ? intensity : INTENSITY_MAP[intensity] ?? 50;
   // A borda ultra-fina (0.5px ou 1px) e a opacidade em 20% mimetizam a refração do vidro.
   const glassContainerClasses = `overflow-hidden rounded-3xl border border-white/20 shadow-lg ${className}`;
 
   return (
     <View className={glassContainerClasses} {...props}>
       <BlurView
-        intensity={intensity}
+        intensity={numericIntensity}
         tint={tint}
         // Background levemente pigmentado auxilia o contraste em imagens muito claras
         className="absolute inset-0 bg-white/10"

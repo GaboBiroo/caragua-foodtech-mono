@@ -3,13 +3,13 @@ import { Tabs } from 'expo-router';
 import { BlurView } from 'expo-blur';
 import { StyleSheet, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
 
 // ==============================================================================
-// Tab Layout — Configuração Visual da Tab Bar com Expo Blur
-// Conforme topologia da Página 1:
-// - index.tsx (Screen 1: Discovery Feed)
-// - map.tsx (Geolocalização interativa de estabelecimentos com PostGIS)
-// - profile.tsx (Preferências do usuário: vegano, celíaco, etc.)
+// Tab Layout — Barra de Abas Nativa com Expo Blur (Liquid Glass) + Haptics
+// - index.tsx (Screen 1: Discovery Feed 100% Nativo com FlatList & GPS)
+// - map.tsx (Mapa Gastronômico PostGIS com distância Haversine em tempo real)
+// - profile.tsx (Preferências persistentes em AsyncStorage: celíaco, vegano)
 // ==============================================================================
 
 export default function TabLayout() {
@@ -17,7 +17,22 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarStyle: { display: 'none' },
+        tabBarActiveTintColor: '#2dd4bf',
+        tabBarInactiveTintColor: 'rgba(255, 255, 255, 0.55)',
+        tabBarStyle: styles.tabBar,
+        tabBarLabelStyle: styles.tabLabel,
+        tabBarBackground: () => (
+          <BlurView
+            intensity={Platform.OS === 'ios' ? 75 : 95}
+            tint="dark"
+            style={StyleSheet.absoluteFill}
+          />
+        ),
+      }}
+      screenListeners={{
+        tabPress: () => {
+          Haptics.selectionAsync().catch(() => {});
+        },
       }}
     >
       <Tabs.Screen
@@ -61,11 +76,11 @@ const styles = StyleSheet.create({
   tabBar: {
     position: 'absolute',
     borderTopWidth: 1,
-    borderTopColor: 'rgba(255, 255, 255, 0.10)',
-    backgroundColor: 'transparent',
+    borderTopColor: 'rgba(255, 255, 255, 0.12)',
+    backgroundColor: 'rgba(2, 6, 23, 0.72)',
     elevation: 0,
-    height: Platform.OS === 'ios' ? 88 : 68,
-    paddingBottom: Platform.OS === 'ios' ? 28 : 12,
+    height: Platform.OS === 'ios' ? 86 : 68,
+    paddingBottom: Platform.OS === 'ios' ? 24 : 10,
     paddingTop: 8,
   },
   tabLabel: {

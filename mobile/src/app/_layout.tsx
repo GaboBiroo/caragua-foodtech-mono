@@ -6,10 +6,10 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import '../global.css';
 
 // ==============================================================================
-// Root Layout — Casca Nativa React Native (CaráFood)
-// - StatusBar no verde oficial (#0F382C) sem sobrepor relógio ou bateria;
-// - Stack principal renderizando a Casca Nativa WebView (NativeWebViewShell)
-//   com interceptação de Intents Externas (Maps/Waze/WhatsApp) e BackHandler.
+// Root Layout — CaráFood Mobile 100% Nativo (Expo SDK 52 + Expo Router v4)
+// - StatusBar no verde oficial (#0F382C) respeitando Safe Area;
+// - Navegação nativa em abas (tabs), modal formSheet (/chat) e detalhe
+//   Master-Detail (/restaurant/[id]) com TanStack Query e GestureHandler.
 // ==============================================================================
 
 const queryClient = new QueryClient({

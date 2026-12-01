@@ -124,7 +124,7 @@ export const JacquinPraianoFAB: React.FC<JacquinPraianoFABProps> = ({ isProcessi
   });
 
   return (
-    <View className="absolute bottom-8 right-6 z-50" pointerEvents="box-none">
+    <View className="absolute bottom-24 right-5 z-50" pointerEvents="box-none">
       <GestureDetector gesture={panGesture}>
         <Animated.View
           style={[animatedStyle, styles.shadowContainer]}

@@ -30,4 +30,4 @@ export const FEED_FILTERS: { key: DietaryFilter; label: string; emoji: string }[
 ];
 
 export const API_BASE_URL =
-  process.env.EXPO_PUBLIC_API_URL || "https://carafood.vercel.app/api";
+  process.env.EXPO_PUBLIC_API_URL || "https://foddtech.vercel.app/api";
